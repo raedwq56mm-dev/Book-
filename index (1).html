@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة الكتب | Book Library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Lora:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<style>
+:root{
+  --bg:#f3efe6; --surface:#fffdf8; --ink:#1f2a2e; --muted:#5d6b6f; --line:#d9d2c0;
+  --accent:#1d4e5f; --accent-ink:#ffffff; --focus:#8a5a00;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#14191b;--surface:#1c2326;--ink:#ece8dd;--muted:#9aa8ab;--line:#33403f;--accent:#7cc3d6;--accent-ink:#0f1a1d;--focus:#e2b04a}
+}
+:root[data-theme="dark"]{--bg:#14191b;--surface:#1c2326;--ink:#ece8dd;--muted:#9aa8ab;--line:#33403f;--accent:#7cc3d6;--accent-ink:#0f1a1d;--focus:#e2b04a}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7}
+body[data-lang="ar"]{font-family:"Cairo",system-ui,sans-serif}
+body[data-lang="en"]{font-family:"Lora",Georgia,serif}
+body[data-lang="ar"] h1,body[data-lang="ar"] h2,body[data-lang="ar"] h3,body[data-lang="ar"] .sq-t{font-family:"Amiri","Cairo",serif}
+body[data-lang="en"] h1,body[data-lang="en"] h2,body[data-lang="en"] h3,body[data-lang="en"] .sq-t{font-family:"Lora",Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:10px 16px}
+.brand{font-weight:700;font-size:1.15rem}
+.lang{display:inline-flex;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:.95rem;padding:6px 16px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hero{max-width:980px;margin:0 auto;padding:36px 20px 12px}
+.hero h1{font-size:clamp(2rem,6vw,3rem);line-height:1.2;margin:0 0 10px}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+main{max-width:980px;margin:0 auto;padding:16px 20px 48px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sq{width:100%;aspect-ratio:1;border:0;border-radius:10px;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start;padding:14px;font:inherit;transition:transform .15s}
+.sq:hover{transform:translateY(-3px)}
+.sq-t{font-size:clamp(1rem,2.6vw,1.4rem);font-weight:700;line-height:1.25}
+.sq-a{font-size:.85rem;opacity:.9}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.d-head{padding:22px 22px 14px;color:#fff}
+.d-head h2{margin:0 0 4px;font-size:1.6rem;line-height:1.3}
+.d-head p{margin:0;opacity:.92}
+.d-body{padding:18px 22px 22px}
+.d-body h3{margin:18px 0 6px;font-size:1.1rem}
+.d-body h3:first-child{margin-top:0}
+.d-body p{margin:0}
+.d-body ul{margin:0;padding-inline-start:1.3em}
+.d-body li{margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 14px;padding:0;list-style:none}
+.facts li{padding:8px 12px;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;margin:0}
+.facts li:last-child{border-inline-end:0}
+.facts small{color:var(--muted);font-size:.8rem}
+.close{margin-top:18px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;border-radius:999px;padding:8px 22px;cursor:pointer}
+.note{margin-top:14px;font-size:.85rem;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.credit{font-size:1.6rem;color:var(--accent);margin-inline-start:6px;vertical-align:middle}
+body[data-lang="ar"] .credit{font-family:"Aref Ruqaa",serif;font-weight:700}
+body[data-lang="en"] .credit{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
+.ghost{margin-top:18px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;border-radius:999px;padding:8px 22px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.sq{padding:12px}.facts{grid-template-columns:1fr}.facts li{border-inline-end:0;border-bottom:1px solid var(--line);flex-direction:row;justify-content:space-between}.facts li:last-child{border-bottom:0}}
+@media (prefers-reduced-motion:reduce){.sq{transition:none}.sq:hover{transform:none}}
+</style>
+</head>
+<body data-lang="ar">
+<header class="top">
+  <div class="lang" role="group" aria-label="Language / اللغة">
+    <button type="button" data-set="ar" aria-pressed="true">العربية</button>
+    <button type="button" data-set="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<section class="hero"><h1 data-t="title"></h1><p data-t="intro"></p></section>
+<main><ul class="grid" id="grid"></ul></main>
+<footer><span data-t="rights"></span><span class="credit" data-t="credit"></span></footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="d-head" id="d-head"><h2 id="d-title"></h2><p id="d-by"></p></div>
+  <div class="d-body" id="d-body"></div>
+</dialog>
+
+<dialog id="dlg2" aria-labelledby="h-title">
+  <div class="d-head" id="h-head"><h2 id="h-title"></h2><p id="h-by"></p></div>
+  <div class="d-body" id="h-body"></div>
+</dialog>
+
+<script>
+var UI={
+  ar:{brand:"مكتبة كتب",title:"مكتبة كتب",intro:"اضغط على أي كتاب لفتحه، ثم اضغط «ابدأ القراءة» لتعرف أبرز ما فيه.",foot:"الملخصات بصياغتنا الخاصة وليست نصوصاً من الكتب.",by:"المؤلف",year:"سنة النشر",pages:"عدد الصفحات",cat:"التصنيف",desc:"عن الكتاب",hl:"أبرز ما ذكر فيه",close:"إغلاق",start:"ابدأ القراءة",hlh:"أبرز ما في هذا الكتاب",abt:"عن المؤلف",themes:"أبرز موضوعات الكتاب",rights:"جميع الحقوق محفوظة ©",credit:"رائد",note:"هذه نقاط عامة بصياغتنا، وللنص الكامل ارجع إلى الكتاب نفسه."},
+  en:{brand:"Book Library",title:"Book Library",intro:"Tap any book to open it, then tap “Start reading” to see its main highlights.",foot:"Summaries are written in our own words, not text from the books.",by:"Author",year:"Published",pages:"Pages",cat:"Category",desc:"About the book",hl:"Main highlights",close:"Close",start:"Start reading",hlh:"Main highlights of this book",abt:"About the author",themes:"Main themes of the book",rights:"All rights reserved ©",credit:"Raed",note:"These are general points in our own words. Read the book itself for the full text.",}
+};
+var BOOKS=[
+ {c:"#1d4e5f",year:1988,pages:208,
+  ar:{t:"الخيميائي",a:"باولو كويلو",cat:"رواية",d:"قصة راعٍ أندلسي شاب يسافر إلى مصر بحثاً عن كنز، فيكتشف أن الرحلة نفسها هي الكنز الحقيقي.",h:["اتباع الرسالة الشخصية التي يشعر بها الإنسان في داخله.","الخوف من الفشل هو العقبة الأكبر أمام الأحلام.","قيمة الرحلة وما يتعلمه المرء فيها تفوق الوصول إلى الهدف."]},
+  en:{t:"The Alchemist",a:"Paulo Coelho",cat:"Novel",d:"A young Andalusian shepherd travels to Egypt in search of treasure and learns that the journey itself is the real prize.",h:["Following the personal calling a person feels inside.","Fear of failure is the biggest obstacle to dreams.","What you learn on the way matters more than the destination."]}},
+ {c:"#7a3b2e",year:1949,pages:328,
+  ar:{t:"١٩٨٤",a:"جورج أورويل",cat:"رواية ديستوبية",d:"عالم تراقب فيه الدولة كل كلمة وفكرة، ويحاول بطله الصغير أن يحتفظ بحقيقته الخاصة.",h:["المراقبة الشاملة تلغي خصوصية الإنسان.","التحكم في اللغة والتاريخ وسيلة للتحكم في التفكير.","صعوبة الحفاظ على الحقيقة الفردية أمام سلطة مطلقة."]},
+  en:{t:"1984",a:"George Orwell",cat:"Dystopian novel",d:"A world where the state watches every word and thought, and one small man tries to keep hold of his own truth.",h:["Total surveillance erases personal privacy.","Controlling language and history is a way to control thought.","How hard it is to keep an individual truth against absolute power."]}},
+ {c:"#3d5a3a",year:2018,pages:320,
+  ar:{t:"العادات الذرية",a:"جيمس كلير",cat:"تطوير الذات",d:"طريقة عملية لبناء عادات جيدة وترك السيئة منها عبر تغييرات صغيرة تتراكم مع الوقت.",h:["التحسينات الصغيرة اليومية تتراكم إلى نتائج كبيرة.","التركيز على الهوية والأنظمة أهم من التركيز على الأهداف فقط.","جعل العادة واضحة وجذابة وسهلة ومُرضية يرفع فرص استمرارها."]},
+  en:{t:"Atomic Habits",a:"James Clear",cat:"Self-improvement",d:"A practical method for building good habits and breaking bad ones through small changes that compound over time.",h:["Small daily improvements compound into big results.","Identity and systems matter more than goals alone.","Making a habit obvious, attractive, easy and satisfying helps it last."]}},
+ {c:"#5b3f7a",year:2011,pages:443,
+  ar:{t:"العاقل",a:"يوفال نوح هراري",cat:"تاريخ",d:"رحلة سريعة عبر تاريخ الإنسان، من الصيد وجمع الثمار إلى الثورة الزراعية والعصر الحديث.",h:["القصص المشتركة مكّنت البشر من التعاون بأعداد كبيرة.","الثورة الزراعية غيّرت شكل الحياة والمجتمعات.","المال والإمبراطوريات والعلم من أهم محركات التاريخ."]},
+  en:{t:"Sapiens",a:"Yuval Noah Harari",cat:"History",d:"A fast tour of human history, from hunter-gatherers through the agricultural revolution to the modern age.",h:["Shared stories let humans cooperate in large numbers.","The agricultural revolution reshaped life and societies.","Money, empires and science are major drivers of history."]}},
+ {c:"#9a6a12",year:1943,pages:96,
+  ar:{t:"الأمير الصغير",a:"أنطوان دو سانت إكزوبيري",cat:"حكاية فلسفية",d:"طيار تائه في الصحراء يلتقي بأمير صغير قادم من كوكب بعيد، فيعلمه كيف يرى بالقلب.",h:["الكبار ينشغلون بالأرقام وينسون ما يهم فعلاً.","العلاقات تحتاج إلى وقت واهتمام لتصبح ذات قيمة.","أهم الأشياء لا تُرى بالعين وحدها."]},
+  en:{t:"The Little Prince",a:"Antoine de Saint-Exupéry",cat:"Fable",d:"A pilot stranded in the desert meets a small prince from a distant planet who teaches him to see with the heart.",h:["Grown-ups get busy with numbers and forget what truly matters.","Relationships need time and care to become meaningful.","The most important things are not seen by the eyes alone."]}},
+ {c:"#2c5d8f",year:1377,pages:576,
+  ar:{t:"مقدمة ابن خلدون",a:"ابن خلدون",cat:"فكر واجتماع",d:"عمل تأسيسي في علم العمران البشري يدرس قيام الدول وسقوطها وتأثير البيئة والاقتصاد في المجتمعات.",h:["العصبية والتماسك الاجتماعي سبب في قيام الدول وضعفها.","البيئة والاقتصاد يشكلان طباع المجتمعات وأنظمتها.","ضرورة نقد الأخبار التاريخية بدل قبولها كما هي."]},
+  en:{t:"The Muqaddimah",a:"Ibn Khaldun",cat:"Social thought",d:"A foundational work on human society that studies how states rise and fall and how environment and economy shape communities.",h:["Group solidarity helps explain why states rise and weaken.","Environment and economy shape societies and their systems.","Historical reports should be examined critically, not accepted as they are."]}},
+ {c:"#8a2f4a",year:1946,pages:192,
+  ar:{t:"البحث عن معنى",a:"فيكتور فرانكل",cat:"علم نفس",d:"تأمل ناجٍ من معسكرات الاعتقال في قدرة الإنسان على إيجاد المعنى حتى في أقسى الظروف.",h:["السعي إلى المعنى دافع أساسي في حياة الإنسان.","يبقى للإنسان حرية اختيار موقفه من الظروف.","فكرة العلاج بالمعنى وكيف تساعد في مواجهة المعاناة."]},
+  en:{t:"Man's Search for Meaning",a:"Viktor Frankl",cat:"Psychology",d:"A camp survivor's reflection on the human ability to find meaning even in the harshest conditions.",h:["The search for meaning is a core human drive.","People keep the freedom to choose their attitude toward circumstances.","The idea of logotherapy and how it helps face suffering."]}},
+ {c:"#4a4a4a",year:1967,pages:417,
+  ar:{t:"مائة عام من العزلة",a:"غابرييل غارسيا ماركيز",cat:"رواية",d:"ملحمة عائلة بوينديا عبر سبعة أجيال في بلدة ماكوندو الخيالية، تمزج الواقع بالسحر.",h:["تكرار الأنماط والأسماء والمصائر عبر أجيال العائلة.","العزلة بأشكالها الشخصية والعائلية والتاريخية.","الواقعية السحرية التي تمزج الأسطورة بالتاريخ."]},
+  en:{t:"One Hundred Years of Solitude",a:"Gabriel García Márquez",cat:"Novel",d:"The saga of the Buendía family across seven generations in the fictional town of Macondo, blending reality with magic.",h:["Patterns, names and fates repeat across the family's generations.","Solitude in its personal, family and historical forms.","Magical realism that blends myth with history."]}}
+];
+var EX=[
+{ar:{m:"كاتب برازيلي وُلد عام ١٩٤٧ في ريو دي جانيرو. نال شهرة عالمية برواية «الخيميائي» التي ترجمت إلى عشرات اللغات، وانتُخب عضواً في الأكاديمية البرازيلية للآداب.",l:"تدور الرواية حول فكرة أن لكل إنسان رسالة أو حلماً يناديه، وأن تجاهله من أجل الأمان يُفقد الحياة معناها. تُظهر الرحلة كيف تتحول العقبات والشكوك والإشارات الصغيرة إلى دروس، وكيف يصبح الإصرار والإنصات للقلب أدوات للتقدم. كما تقترح أن ما نبحث عنه بعيداً قد يكون أقرب إلينا مما نظن."},
+ en:{m:"A Brazilian author born in 1947 in Rio de Janeiro. He became world-famous with The Alchemist, translated into dozens of languages, and was elected to the Brazilian Academy of Letters.",l:"The novel is built on the idea that everyone has a calling, and that ignoring it for the sake of safety drains life of meaning. Along the road, obstacles, doubts and small signs turn into lessons, and persistence and listening to one's heart become the tools for moving forward. It also suggests that what we search for far away may be closer than we think."}},
+{ar:{m:"اسمه الحقيقي إريك آرثر بلير، كاتب وصحفي إنجليزي (١٩٠٣–١٩٥٠) وُلد في الهند. كتب «مزرعة الحيوان» و«١٩٨٤»، واشتهر بمقالاته ونقده للسلطة المطلقة.",l:"تحذر الرواية من دولة تحاول السيطرة على كل شيء، من أفعال الناس إلى أفكارهم. تتناول كيف يُستخدم التلاعب باللغة وإعادة كتابة الماضي لإقناع الناس بما تريده السلطة، وكيف يؤدي الخوف والمراقبة الدائمة إلى إضعاف الثقة بين الناس. ويبقى السؤال الأهم: كيف يحمي الفرد حقه في التفكير الحر؟"},
+ en:{m:"Born Eric Arthur Blair, an English writer and journalist (1903–1950) born in India. He wrote Animal Farm and 1984 and was known for essays that criticized absolute power.",l:"The novel warns of a state that tries to control everything, from people's actions to their thoughts. It shows how manipulating language and rewriting the past are used to make people accept what power wants, and how constant fear and surveillance weaken trust between people. The central question is how an individual can protect the right to think freely."}},
+{ar:{m:"كاتب ومتحدث أمريكي يكتب عن العادات واتخاذ القرارات وتحسين الأداء، ويشارك أفكاره في نشرة بريدية واسعة المتابعة. صدر كتابه «العادات الذرية» عام ٢٠١٨.",l:"يقوم الكتاب على فكرة أن النتائج الكبيرة تأتي من تحسينات صغيرة مستمرة وليس من قفزات مفاجئة. يشرح أن العادات تُبنى بتغيير النظام اليومي قبل الاكتفاء بوضع الأهداف، وأن الهوية التي يريدها الشخص لنفسه تقود سلوكه. ويقدم طرقاً بسيطة لتسهيل العادات الجيدة وزيادة صعوبة العادات السيئة."},
+ en:{m:"An American author and speaker who writes about habits, decision-making and improvement, sharing his ideas in a widely read newsletter. Atomic Habits was published in 2018.",l:"The book rests on the idea that big results come from small, steady improvements rather than sudden leaps. It explains that habits are built by changing the daily system, not only by setting goals, and that the identity a person wants guides their behavior. It offers simple ways to make good habits easier and bad ones harder."}},
+{ar:{m:"مؤرخ إسرائيلي وُلد عام ١٩٧٦، وأستاذ التاريخ في الجامعة العبرية في القدس. له أيضاً كتب مثل «الإنسان الإله» و«٢١ درساً للقرن الحادي والعشرين».",l:"يستعرض الكتاب تاريخ البشر في خط واحد طويل، ويرى أن قدرة الإنسان على تخيل قصص مشتركة كالدين والمال والدولة هي ما سمح له بالتعاون على نطاق واسع. ويناقش الثورة الزراعية وما جلبته من مكاسب وأثمان، ثم صعود التجارة والإمبراطوريات والعلم، ويطرح أسئلة عن السعادة ومستقبل الإنسان."},
+ en:{m:"An Israeli historian born in 1976 and a history professor at the Hebrew University of Jerusalem. His other books include Homo Deus and 21 Lessons for the 21st Century.",l:"The book follows human history as one long line, arguing that our ability to imagine shared stories, such as religion, money and the state, allowed cooperation on a huge scale. It discusses the agricultural revolution and its gains and costs, then the rise of trade, empires and science, and raises questions about happiness and humanity's future."}},
+{ar:{m:"كاتب وطيار فرنسي (١٩٠٠–١٩٤٤). من أعماله «طيران الليل» و«أرض البشر». اختفى أثناء مهمة استطلاع جوي في الحرب العالمية الثانية.",l:"تبدو الحكاية موجهة للأطفال لكنها تخاطب الكبار قبلهم. تنتقد انشغال الناس بالمظاهر والأرقام والسلطة، وتتحدث عن الصداقة والمسؤولية تجاه من نحب، وعن الطفولة التي يفقدها الإنسان حين يكبر. وتدعو إلى النظر إلى الجوهر بدل الشكل."},
+ en:{m:"A French writer and aviator (1900–1944) whose works include Night Flight and Wind, Sand and Stars. He disappeared during a reconnaissance flight in World War II.",l:"The story looks like it is for children but speaks to adults first. It criticizes the focus on appearances, numbers and power, and talks about friendship, responsibility for those we love, and the childhood people lose as they grow up. It invites us to look at what is essential instead of what is merely visible."}},
+{ar:{m:"عالم ومؤرخ وقاضٍ ورجل دولة (١٣٣٢–١٤٠٦) وُلد في تونس وتنقل بين المغرب والأندلس ومصر، وتوفي في القاهرة. «المقدمة» هي مدخل كتابه التاريخي «كتاب العبر».",l:"يؤسس ابن خلدون علماً جديداً لدراسة المجتمعات يسميه علم العمران. يشرح كيف تؤثر البيئة والاقتصاد وأساليب العيش في طباع الناس، وكيف تنشأ الدول بقوة التماسك الاجتماعي ثم تضعف مع الترف وتغير الأحوال. ويدعو المؤرخ إلى التحقق من الأخبار بالعقل والمقارنة بدل النقل دون تمحيص."},
+ en:{m:"A scholar, historian, judge and statesman (1332–1406) born in Tunis who moved between North Africa, Andalusia and Egypt and died in Cairo. The Muqaddimah is the introduction to his history, Kitab al-Ibar.",l:"Ibn Khaldun lays the groundwork for a new science of society, which he calls umran. He explains how environment, economy and ways of living shape people's character, and how states form through social cohesion and weaken with luxury and changing conditions. He urges historians to verify reports with reason and comparison instead of repeating them uncritically."}},
+{ar:{m:"طبيب أعصاب وطبيب نفسي نمساوي (١٩٠٥–١٩٩٧) من فيينا، مؤسس العلاج بالمعنى. نجا من عدة معسكرات اعتقال في الحرب العالمية الثانية، وكتب تجربته في هذا الكتاب.",l:"يجمع الكتاب بين تجربة شخصية في المعسكرات وفكرة نفسية عن دور المعنى في الحياة. يرى فرانكل أن الإنسان قد يفقد كل شيء إلا حرية اختيار موقفه، وأن وجود هدف أو شخص أو عمل يعيش من أجله يمنحه قدرة على الاحتمال. ثم يعرض أسس العلاج بالمعنى بأسلوب مبسط."},
+ en:{m:"An Austrian neurologist and psychiatrist (1905–1997) from Vienna and founder of logotherapy. He survived several concentration camps in World War II and recounted his experience in this book.",l:"The book joins a personal experience in the camps with a psychological idea about the role of meaning in life. Frankl argues that a person can lose everything except the freedom to choose their attitude, and that having a purpose, a person or a task to live for gives the strength to endure. He then outlines the basics of logotherapy in simple terms."}},
+{ar:{m:"روائي وصحفي كولومبي (١٩٢٧–٢٠١٤) نال جائزة نوبل للآداب عام ١٩٨٢. اشتهر بالواقعية السحرية، ومن أعماله أيضاً «الحب في زمن الكوليرا».",l:"تتبع الرواية عائلة بوينديا في بلدة ماكوندو منذ تأسيسها حتى زوالها، وتُظهر كيف تتكرر الأسماء والأخطاء والمصائر عبر الأجيال. تمتزج فيها الأحداث الخارقة بالتفاصيل اليومية والتاريخ السياسي، حتى تبدو الأسطورة جزءاً من الواقع. ومن أبرز موضوعاتها العزلة، والحب، والحرب، وتأثير الزمن."},
+ en:{m:"A Colombian novelist and journalist (1927–2014) who won the Nobel Prize in Literature in 1982. Famous for magical realism, his other works include Love in the Time of Cholera.",l:"The novel follows the Buendía family in the town of Macondo from its founding to its disappearance, showing how names, mistakes and fates repeat across generations. Extraordinary events blend with everyday details and political history until legend feels like part of reality. Its main themes include solitude, love, war and the effect of time."}}
+];
+var lang="ar", openIdx=-1, dlg=document.getElementById("dlg"), dlg2=document.getElementById("dlg2");
+var nf={ar:new Intl.NumberFormat("ar-EG",{useGrouping:false}),en:new Intl.NumberFormat("en-US",{useGrouping:false})};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function fillDialog(){
+  if(openIdx<0)return;
+  var b=BOOKS[openIdx],x=b[lang],u=UI[lang];
+  document.getElementById("d-head").style.background=b.c;
+  document.getElementById("d-title").textContent=x.t;
+  document.getElementById("d-by").textContent=u.by+": "+x.a;
+  document.getElementById("d-body").innerHTML=
+    '<ul class="facts"><li><small>'+u.cat+'</small><b>'+esc(x.cat)+'</b></li><li><small>'+u.year+'</small><b>'+nf[lang].format(b.year)+'</b></li><li><small>'+u.pages+'</small><b>'+nf[lang].format(b.pages)+'</b></li></ul>'
+    +'<h3>'+u.desc+'</h3><p>'+esc(x.d)+'</p>'
+    +'<h3>'+u.abt+'</h3><p>'+esc(EX[openIdx][lang].m)+'</p>'
+    +'<div class="btns"><button type="button" class="close" id="startBtn">'+u.start+'</button><button type="button" class="ghost" id="closeBtn">'+u.close+'</button></div>';
+  document.getElementById("closeBtn").onclick=function(){dlg.close()};
+  document.getElementById("startBtn").onclick=function(){fillHl();dlg2.showModal()};
+}
+function fillHl(){
+  if(openIdx<0)return;
+  var b=BOOKS[openIdx],x=b[lang],u=UI[lang];
+  document.getElementById("h-head").style.background=b.c;
+  document.getElementById("h-title").textContent=u.hlh;
+  document.getElementById("h-by").textContent=x.t+" — "+x.a;
+  document.getElementById("h-body").innerHTML='<h3>'+u.themes+'</h3><p>'+esc(EX[openIdx][lang].l)+'</p><h3>'+u.hl+'</h3><ul>'+x.h.map(function(i){return '<li>'+esc(i)+'</li>'}).join("")+'</ul>'
+    +'<p class="note">'+u.note+'</p>'
+    +'<button type="button" class="close" id="closeBtn2">'+u.close+'</button>';
+  document.getElementById("closeBtn2").onclick=function(){dlg2.close()};
+}
+function render(){
+  var u=UI[lang],d=document.documentElement;
+  d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";document.body.setAttribute("data-lang",lang);document.title=u.brand;
+  document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=u[el.getAttribute("data-t")]});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set")===lang)});
+  document.getElementById("grid").innerHTML=BOOKS.map(function(b,i){
+    var x=b[lang];
+    return '<li><button type="button" class="sq" data-i="'+i+'" style="background:'+b.c+'"><span class="sq-t">'+esc(x.t)+'</span><span class="sq-a">'+esc(x.a)+'</span></button></li>';
+  }).join("");
+  document.querySelectorAll(".sq").forEach(function(s){
+    s.addEventListener("click",function(){openIdx=+s.getAttribute("data-i");fillDialog();dlg.showModal()});
+  });
+  fillDialog();fillHl();
+  try{localStorage.setItem("lang",lang)}catch(e){}
+}
+dlg.addEventListener("close",function(){openIdx=-1});
+dlg2.addEventListener("click",function(e){if(e.target===dlg2)dlg2.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){lang=b.getAttribute("data-set");render()});
+});
+try{var s=localStorage.getItem("lang");if(s==="en"||s==="ar")lang=s}catch(e){}
+render();
+</script>
+</body>
+</html>
